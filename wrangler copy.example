@@ -1,0 +1,21 @@
+name = "neoshare"
+main = "src/worker/index.ts"
+compatibility_date = "2026-05-26"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[kv_namespaces]]
+binding = "UPLOADS"
+id = "ID"
+preview_id = "replace-with-your-kv-preview-id"
+
+[vars]
+BUCKET_NAME = "neo-share"
+R2_ACCOUNT_ID = "ID"
+MAX_EXPIRY_HOURS = "12"
+
+[triggers]
+crons = ["*/30 * * * *"]
